@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ECO TRACE | Carbon Footprint Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<header>
+
+    <div class="logo">
+        <span>●</span> EcoTrack ❤️
+    </div>
+
+    <nav>
+
+        <a href="#home">Home</a>
+
+        <a href="#tracker">Tracker</a>
+
+        <a href="#insights">Insights</a>
+
+        <a href="#progress">Progress</a>
+
+    </nav>
+
+    <a href="#tracker" class="nav-button">
+        Start Tracking
+    </a>
+
+</header>
+
+
+
+<!-- ================= HERO ================= -->
+
+<section id="home" class="hero">
+
+    <div class="hero-left">
+
+        <div class="tag">
+            SMALL CHOICES. BIG IMPACT 🫆
+        </div>
+
+        <h1>
+            BE A LITTLE 📈
+            <span>GREENER</span>
+            EVERY DAY..
+        </h1>
+
+        <p>
+            Track your daily carbon footprint, understand
+            your environmental impact, and discover simple
+            ways to live a greener lifestyle.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#tracker" class="primary-button">
+                Calculate My Footprint →
+            </a>
+
+            <a href="#insights" class="text-button">
+                Learn how it works
+            </a>
+
+        </div>
+
+
+        <div class="hero-stats">
+
+            <div>
+                <strong>3</strong>
+                <small>Activity Areas</small>
+            </div>
+
+            <div>
+                <strong>CO₂</strong>
+                <small>Impact Tracking</small>
+            </div>
+
+            <div>
+                <strong>24/7</strong>
+                <small>Local Tracking</small>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-right">
+
+        <div class="planet-card">
+
+            <div class="planet">
+                🌏
+            </div>
+
+            <div class="planet-text">
+
+                <p>START SMALL</p>
+
+                <h3>
+                    Every action matters.
+                </h3>
+
+                <span>
+                    Track today. Reduce tomorrow. 🙂‍↔️
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= TRACKER ================= -->
+
+<section id="tracker" class="tracker-section">
+
+    <div class="section-title">
+
+        <div class="tag">
+            CARBON CALCULATOR
+        </div>
+
+        <h2>
+            What's your daily impact?
+        </h2>
+
+        <p>
+            Tell us about your everyday activities.
+            We'll estimate your carbon footprint.
+        </p>
+
+    </div>
+
+
+
+    <div class="input-grid">
+
+
+        <!-- TRANSPORT -->
+
+        <div class="activity-card">
+
+            <div class="number">
+                01
+            </div>
+
+            <div class="activity-icon">
+                🚗
+            </div>
+
+            <h3>
+                Transportation
+            </h3>
+
+            <p>
+                How far do you travel by car or motor
+                vehicle each day?
+            </p>
+
+            <div class="input-box">
+
+                <input
+                    type="number"
+                    id="transport"
+                    min="0"
+                    placeholder="0"
+                >
+
+                <span>km / day</span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ELECTRICITY -->
+
+        <div class="activity-card">
+
+            <div class="number">
+                02
+            </div>
+
+            <div class="activity-icon">
+                ⚡
+            </div>
+
+            <h3>
+                Electricity
+            </h3>
+
+            <p>
+                Estimate your daily household electricity
+                consumption.
+            </p>
+
+            <div class="input-box">
+
+                <input
+                    type="number"
+                    id="electricity"
+                    min="0"
+                    placeholder="0"
+                >
+
+                <span>kWh / day</span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- FOOD -->
+
+        <div class="activity-card">
+
+            <div class="number">
+                03
+            </div>
+
+            <div class="activity-icon">
+                🥗
+            </div>
+
+            <h3>
+                Food
+            </h3>
+
+            <p>
+                Enter the approximate number of meals
+                you consume each day.
+            </p>
+
+            <div class="input-box">
+
+                <input
+                    type="number"
+                    id="food"
+                    min="0"
+                    placeholder="0"
+                >
+
+                <span>meals / day</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="calculate-area">
+
+        <button
+            onclick="calculateFootprint()"
+            class="calculate-button"
+        >
+            Calculate My Footprint →
+        </button>
+
+        <button
+            onclick="resetCalculator()"
+            class="reset-button"
+        >
+            Reset
+        </button>
+
+    </div>
+
+
+
+    <!-- RESULT -->
+
+    <div id="result" class="result-section">
+
+        <div class="result-header">
+
+            <div>
+
+                <p class="tag">
+                    YOUR RESULT
+                </p>
+
+                <h2>
+                    Daily Carbon Footprint
+                </h2>
+
+            </div>
+
+            <div class="score">
+
+                <strong id="total">
+                    0.00
+                </strong>
+
+                <span>
+                    kg CO₂ / day
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- BREAKDOWN -->
+
+        <div class="breakdown">
+
+            <div class="breakdown-card">
+
+                <span>🚗 Transportation</span>
+
+                <strong id="transportResult">
+                    0.00 kg
+                </strong>
+
+            </div>
+
+
+            <div class="breakdown-card">
+
+                <span>⚡ Electricity</span>
+
+                <strong id="electricityResult">
+                    0.00 kg
+                </strong>
+
+            </div>
+
+
+            <div class="breakdown-card">
+
+                <span>🥗 Food</span>
+
+                <strong id="foodResult">
+                    0.00 kg
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="result-message">
+
+            <span>🌱</span>
+
+            <p id="resultMessage">
+                Calculate your footprint to see your impact.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= INSIGHTS ================= -->
+
+<section id="insights" class="insights-section">
+
+    <div class="section-title">
+
+        <div class="tag">
+            REDUCE YOUR IMPACT
+        </div>
+
+        <h2>
+            Small changes. Big difference.
+        </h2>
+
+        <p>
+            Simple changes in your everyday routine can
+            help lower your carbon emissions.
+        </p>
+
+    </div>
+
+
+
+    <div class="tips-grid">
+
+
+        <div class="tip">
+
+            <div class="tip-icon">
+                🚲
+            </div>
+
+            <h3>
+                Travel smarter
+            </h3>
+
+            <p>
+                Walk, cycle, use public transport,
+                or share rides whenever possible.
+            </p>
+
+        </div>
+
+
+        <div class="tip">
+
+            <div class="tip-icon">
+                💡
+            </div>
+
+            <h3>
+                Save energy
+            </h3>
+
+            <p>
+                Turn off unused lights and appliances
+                and choose energy-efficient devices.
+            </p>
+
+        </div>
+
+
+        <div class="tip">
+
+            <div class="tip-icon">
+                🌱
+            </div>
+
+            <h3>
+                Eat sustainably
+            </h3>
+
+            <p>
+                Reduce food waste and include more
+                plant-based meals.
+            </p>
+
+        </div>
+
+
+        <div class="tip">
+
+            <div class="tip-icon">
+                ♻️
+            </div>
+
+            <h3>
+                Reuse & recycle
+            </h3>
+
+            <p>
+                Reuse products and recycle materials
+                instead of throwing them away.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- PERSONALIZED -->
+
+    <div class="recommendation">
+
+        <div>
+
+            <p class="tag">
+                PERSONALIZED INSIGHT
+            </p>
+
+            <h3>
+                Your next step
+            </h3>
+
+            <p id="recommendationText">
+                Calculate your footprint and we'll
+                suggest where you can make the biggest difference.
+            </p>
+
+        </div>
+
+        <div class="recommendation-icon">
+            🌿
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= PROGRESS ================= -->
+
+<section id="progress" class="progress-section">
+
+    <div class="section-title">
+
+        <div class="tag">
+            YOUR JOURNEY
+        </div>
+
+        <h2>
+            Track your progress
+        </h2>
+
+        <p>
+            Compare your footprint over time and
+            work towards a greener lifestyle.
+        </p>
+
+    </div>
+
+
+
+    <div class="progress-grid">
+
+
+        <div class="progress-card">
+
+            <span>
+                CURRENT
+            </span>
+
+            <strong id="currentFootprint">
+                0.00 kg
+            </strong>
+
+            <small>
+                CO₂ / day
+            </small>
+
+        </div>
+
+
+        <div class="progress-card">
+
+            <span>
+                PREVIOUS
+            </span>
+
+            <strong id="previousFootprint">
+                0.00 kg
+            </strong>
+
+            <small>
+                CO₂ / day
+            </small>
+
+        </div>
+
+
+        <div class="progress-card">
+
+            <span>
+                CHANGE
+            </span>
+
+            <strong id="reductionPercentage">
+                0%
+            </strong>
+
+            <small>
+                compared with previous
+            </small>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- PROGRESS BAR -->
+
+    <div class="progress-box">
+
+        <div class="progress-heading">
+
+            <strong>
+                Reduction Progress
+            </strong>
+
+            <span id="progressPercent">
+                0%
+            </span>
+
+        </div>
+
+        <div class="progress-bar">
+
+            <div id="progressFill"></div>
+
+        </div>
+
+        <p id="progressMessage">
+            Complete your first calculation to begin
+            tracking your progress.
+        </p>
+
+    </div>
+
+
+
+    <!-- HISTORY -->
+
+    <div class="history-box">
+
+        <div class="history-heading">
+
+            <h3>
+                Recent Calculations
+            </h3>
+
+        </div>
+
+        <div id="historyList">
+
+            <p>
+                No calculations yet.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-logo">
+        ● EcoTrack
+    </div>
+
+    <p>
+        Track your impact. Reduce your footprint.
+        Protect our planet.
+    </p>
+
+    <div class="footer-line"></div>
+
+    <small>
+        © 2026 EcoTrack • Carbon Footprint Tracker
+    </small>
+
+</footer>
+
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
